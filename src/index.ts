@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import './polyfills.js';
 import { config } from 'dotenv';
 import { resolve } from 'path';
@@ -14,7 +15,7 @@ const envFile = process.env.NODE_ENV === 'production'
     ? '.env.test'
     : '.env.development';
 
-console.log(`Loading environment from ${envFile}`);
+console.error(`Loading environment from ${envFile}`);
 config({ path: resolve(process.cwd(), envFile) });
 
 import { get_hass } from './hass/index.js';
@@ -27,7 +28,7 @@ const HASS_HOST = process.env.HASS_HOST || 'http://192.168.178.63:8123';
 const HASS_TOKEN = process.env.HASS_TOKEN;
 const PORT = process.env.PORT || 3000;
 
-console.log('Initializing Home Assistant connection...');
+console.error('Initializing Home Assistant connection...');
 
 // Initialize Express app
 const app = express();
@@ -1175,7 +1176,7 @@ async function main() {
 
       // Subscribe to specific events if provided
       if (params.events?.length) {
-        console.log(`Client ${clientId} subscribing to events:`, params.events);
+        console.error(`Client ${clientId} subscribing to events:`, params.events);
         for (const eventType of params.events) {
           sseManager.subscribeToEvent(clientId, eventType);
         }
@@ -1183,13 +1184,13 @@ async function main() {
 
       // Subscribe to specific entity if provided
       if (params.entity_id) {
-        console.log(`Client ${clientId} subscribing to entity:`, params.entity_id);
+        console.error(`Client ${clientId} subscribing to entity:`, params.entity_id);
         sseManager.subscribeToEntity(clientId, params.entity_id);
       }
 
       // Subscribe to domain if provided
       if (params.domain) {
-        console.log(`Client ${clientId} subscribing to domain:`, params.domain);
+        console.error(`Client ${clientId} subscribing to domain:`, params.domain);
         sseManager.subscribeToDomain(clientId, params.domain);
       }
 
@@ -1268,9 +1269,24 @@ async function main() {
   logger.info('[server:init]', '\nServer initialization complete. Ready to handle requests.');
 
   // Start the Express server
-  app.listen(PORT, () => {
-    logger.info('[server:init]', `Express server listening on port ${PORT}`);
-  });
+  // Only start Express server if not in stdio mode
+  if (process.env.MCP_TRANSPORT !== 'stdio') {
+    app.listen(PORT, () => {
+      logger.info('[server:init]', `Express server listening on port ${PORT}`);
+    });
+  }
+  // Only start Express server if not in stdio mode
+  if (process.env.MCP_TRANSPORT !== 'stdio') {
+    app.listen(PORT, () => {
+      logger.info('[server:init]', `Express server listening on port ${PORT}`);
+    });
+  }
+  // Only start Express server if not in stdio mode
+  if (process.env.MCP_TRANSPORT !== 'stdio') {
+    app.listen(PORT, () => {
+      logger.info('[server:init]', `Express server listening on port ${PORT}`);
+    });
+  }
 }
 
 main().catch(console.error);
